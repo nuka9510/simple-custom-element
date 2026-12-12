@@ -313,20 +313,20 @@ export default class Component extends HTMLElement {
     return async (
       ev: Event
     ) => {
-      let target: EventTarget | HTMLElement = ev.target;
+      let target: EventTarget | Element = ev.target;
 
       if (!Util.empty(action)) {
-        if (!(ev.target instanceof HTMLElement)) { return; }
+        if (!(ev.target instanceof Element)) { return; }
 
-        target = (ev.target as HTMLElement).closest(`[data-sce-action~="${ action }"]`);
+        target = (ev.target as Element).closest(`[data-sce-action~="${ action }"]`);
 
         if (Util.empty(target)) { return; }
 
         if (
           (flag ?? false) &&
-          !((target as HTMLElement).getAttribute('data-sce-event') ?? '')
-                                    .split(' ')
-                                    .includes(ev.type)
+          !((target as Element).getAttribute('data-sce-event') ?? '')
+                                .split(' ')
+                                .includes(ev.type)
         ) { return; }
       }
 

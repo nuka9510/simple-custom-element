@@ -250,7 +250,7 @@ export default class Component extends HTMLElement {
         return async (ev) => {
             let target = ev.target;
             if (!Util.empty(action)) {
-                if (!(ev.target instanceof HTMLElement)) {
+                if (!(ev.target instanceof Element)) {
                     return;
                 }
                 target = ev.target.closest(`[data-sce-action~="${action}"]`);
